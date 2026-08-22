@@ -1,4 +1,14 @@
-# gitme
+##   /$$$$$$  /$$   /$$                            
+##  /$$__  $$|__/  | $$                            
+##  | $$  \__/ /$$ /$$$$$$   /$$$$$$/$$$$   /$$$$$$ 
+##  | $$ /$$$$| $$|_  $$_/  | $$_  $$_  $$ /$$__  $$
+##  | $$|_  $$| $$  | $$    | $$ \ $$ \ $$| $$$$$$$$
+##  | $$  \ $$| $$  | $$ /$$| $$ | $$ | $$| $$_____/
+##  |  $$$$$$/| $$  |  $$$$/| $$ | $$ | $$|  $$$$$$$
+##  \______/ |__/   \___/  |__/ |__/ |__/ \_______/
+                                                
+                                                
+                                                
 
 A small, from-scratch version control system written in Rust. It stores content the same way Git does internally — a content-addressable object store with blobs, trees, and commits, SHA-1 hashed and zlib-compressed on disk — but with a much smaller surface area and a scripting layer for repeatable repo setup.
 
