@@ -133,7 +133,7 @@ cargo clippy --all-targets -- -D warnings
 The integration tests in `tests/` actually spawn the compiled binary and drive it like a user would, rather than calling internal functions directly — that's what catches CLI-layer bugs (argument parsing, exit codes) that unit tests miss. 
 
 ## Note
-this project is for linux
+this project is for linux and İTS NOT Aİ SLOP!!!
 
 ## License
 
