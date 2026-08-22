@@ -1,0 +1,54 @@
+[package]
+name = "gitme"
+version = "0.1.0"
+edition = "2021"
+authors = ["gitme contributors"]
+description = "A decentralized, content-addressable version control system"
+license = "MIT"
+
+[[bin]]
+name = "gitme"
+path = "src/main.rs"
+
+[dependencies]
+# CLI
+clap = { version = "4.5", features = ["derive"] }
+
+# Hashing
+sha1 = "0.10"
+
+# Compression
+flate2 = "1.0"
+
+# Error handling
+thiserror = "1.0"
+anyhow = "1.0"
+
+# Timestamps for commits
+chrono = { version = "0.4", features = ["serde"] }
+
+# Remote sync (feature-gated; ssh2 pulls in libssh2 + OpenSSL native deps,
+# so it stays opt-in rather than a default dependency)
+ssh2 = { version = "0.9", optional = true }
+
+# Walking the working directory for `add`/`status`
+walkdir = "2.5"
+
+[features]
+default = []
+remote-ssh = ["ssh2"]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[profile.dev]
+# Keep debug builds reasonably fast to compile/iterate on.
+opt-level = 0
+
+[dev-dependencies]
+tempfile = "3.10"
+assert_cmd = "2.0"
+predicates = "3.1"
